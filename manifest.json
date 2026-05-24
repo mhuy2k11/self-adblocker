@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "NotAnAxolotl Ad-Blocker",
+  "version": "2.0.0",
+  "description": "High-performance ad hijacking via Main World Injection.",
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "js": ["bridge.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["black.mp4", "inject.js"],
+      "matches": ["*://*.youtube.com/*"]
+    }
+  ]
+}
